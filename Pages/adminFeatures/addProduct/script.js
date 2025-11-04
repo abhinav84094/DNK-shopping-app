@@ -3,31 +3,42 @@ const form = document.getElementById("product-form");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const formData = new FormData(form);
   const token = localStorage.getItem("token");
-  console.log(formData);
+
+  if (!token) {
+    alert("⚠️ Please log in before adding a product.");
+    return;
+  }
+
+  const formData = new FormData(form);
+  console.log("Submitting product with token:", token);
 
   try {
     const response = await fetch("http://localhost:3002/addProduct", {
       method: "POST",
-      body: formData,
+      mode: "cors", // ✅ ensure CORS is used
       headers: {
-        "Authorization": `Bearer ${token}` // ✅ Fix here
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/json", // ✅ optional but good
       },
+      body: formData
     });
 
+    // Handle server response
     if (!response.ok) {
       const errorText = await response.text();
-      throw new Error(errorText || `Server responded with status ${response.status}`);
+      console.error("❌ Server error:", errorText);
+      throw new Error(errorText || `HTTP ${response.status}`);
     }
 
     const result = await response.json();
-    console.log("Server response:", result);
-    alert("Product submitted successfully!");
+    console.log("✅ Server response:", result);
+
+    alert("🎉 Product submitted successfully!");
     window.location.href = "../../everything/index.html";
 
   } catch (err) {
-    console.error("Error submitting product:", err);
+    console.error("🚫 Error submitting product:", err);
     alert("Something went wrong: " + err.message);
   }
 });
