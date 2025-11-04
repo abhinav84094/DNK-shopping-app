@@ -197,32 +197,42 @@
       const userOtp = document.getElementById("otpInput").value.trim();
       if (userOtp === generatedOtp) {
         document.getElementById("otpPopup").style.display = "none";
-        // Simulate payment and success
-        setTimeout(() => {
-          alert("Payment successful!\nThanks for shopping with DNK.");
 
-                      // Save order to "orders" in localStorage
-        let orders = JSON.parse(localStorage.getItem("orders")) || [];
-
-        const newOrder = {
-          id: Date.now(), // unique ID
-          product: product,
+        const token = localStorage.getItem("token");
+        const orderData = {
           name: document.getElementById('name').value.trim(),
           email: document.getElementById('email').value.trim(),
           mobile: document.getElementById('mobile').value.trim(),
           address: document.getElementById('address').value.trim(),
           paymentMethod: document.getElementById('paymentMethod').value,
-          status: "Confirmed",
-          orderDate: new Date().toLocaleString()
+          productId: product.id
         };
 
-        orders.push(newOrder);
-        localStorage.setItem("orders", JSON.stringify(orders));
-          window.location.href = "../../../home.html";
-        }, 1000);
-      } else {
+        fetch("http://localhost:3002/order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify(orderData)
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.error) {
+            alert("❌ " + data.error);
+          } else {
+            alert("✅ " + data.message);
+            window.location.href = "../../../home.html";
+          }
+        })
+        .catch(err => {
+          console.error("❌ Error placing order:", err);
+          alert("Something went wrong while placing your order.");
+        });
+      }else {
         alert("Incorrect OTP. Please try again.");
       }
+
     }
 
 

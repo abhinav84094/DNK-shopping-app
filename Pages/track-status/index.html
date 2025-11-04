@@ -53,30 +53,41 @@
   </div>
 
   <script>
-    const orders = JSON.parse(localStorage.getItem("orders")) || [];
-    const container = document.getElementById("orderList");
+    async function loadOrders() {
+      try {
+        const response = await fetch("http://localhost:3002/orders");
+        const data = await response.json(); // This contains { orders: [...] }
+        const orders = data.orders || []; // Extract array safely
+        const container = document.getElementById("orderList");
 
-    if (orders.length === 0) {
-      container.innerHTML = "<p style='text-align:center;'>You have no orders yet.</p>";
-    } else {
-      orders.reverse().forEach(order => {
-        const card = document.createElement("div");
-        card.className = "order-card";
+        if (orders.length === 0) {
+          container.innerHTML = "<p style='text-align:center;'>You have no orders yet.</p>";
+          return;
+        }
 
-        card.innerHTML = `
-          <img src="http://localhost:3002/uploads/${order.product.image}" />
-          <p><strong>Order ID:</strong> ${order.id}</p>
-          <p><strong>Product:</strong> ${order.product.title}</p>
-          <p><strong>Price:</strong> ₹${order.product.price}</p>
-          <p><strong>Payment:</strong> ${order.paymentMethod}</p>
-          <p><strong>Status:</strong> <span class="order-status">${order.status}</span></p>
-          <p><strong>Ordered On:</strong> ${order.orderDate}</p>
-        `;
+        orders.reverse().forEach(order => {
+          const card = document.createElement("div");
+          card.className = "order-card";
 
-        container.appendChild(card);
-      });
+          card.innerHTML = `
+            <img src="http://localhost:3002/uploads/${order.image}" />
+            <p><strong>Order ID:</strong> ${order.order_id}</p>
+            <p><strong>Product:</strong> ${order.title}</p>
+            <p><strong>Price:</strong> ₹${order.price}</p>
+            <p><strong>Payment:</strong> ${order.payment_method}</p>
+            <p><strong>Ordered On:</strong> ${new Date(order.order_date).toLocaleString()}</p>
+          `;
+
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error loading orders:", err);
+      }
     }
+
+    loadOrders();
   </script>
+
 
 </body>
 </html>
