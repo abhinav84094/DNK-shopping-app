@@ -18,12 +18,11 @@ VALUES
   
 Select * from items
 
-select * from items where id=22;
+
 
 INSERT INTO items (title, description, price, stock, category)
 VALUES ('HP Pavilion', 'This is a student laptop', 60000, 10, 'Electronics');
 
-Delete from items where id=15;
 
 ALTER TABLE items ADD COLUMN image_url VARCHAR(255);
 
@@ -35,11 +34,37 @@ ALTER TABLE items RENAME COLUMN image_url TO image;
 
 
 
-create table user_det (
-user_id varchar(10) primary KEY,
-user_name varchar(50) NOT NULL,
-user_contact int(10)
+
+
+
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) UNIQUE,
+  mobile VARCHAR(15) UNIQUE,
+  password VARCHAR(255)
 );
-select *FROM user_det;
+
+select *FROM users;
 
 
+
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_name VARCHAR(100),
+  email VARCHAR(100),
+  mobile VARCHAR(15),
+  address TEXT,
+  payment_method VARCHAR(50),
+  product_id INT,
+  quantity INT DEFAULT 1,
+  order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE orders
+ADD CONSTRAINT fk_product
+FOREIGN KEY (product_id) REFERENCES items(id);
+
+ALTER TABLE orders ADD COLUMN user_id INT;
+ALTER TABLE orders ADD FOREIGN KEY (user_id) REFERENCES users(id);
