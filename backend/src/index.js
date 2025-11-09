@@ -44,6 +44,8 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 const port = 3002;
 
+
+
 app.listen(port, () => {
   console.log(`Your server is open on ${port}`);
 });
