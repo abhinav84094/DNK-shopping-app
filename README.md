@@ -102,4 +102,8 @@ Abhinav Prakash
 
 GitHub: abhinav84094
 
-Frontend Live:
+## 📄 Project Documentation
+
+Detailed report covering architecture, features, tech stack, and implementation.
+
+[View Documentation](https://github.com/abhinav84094/DNK-shopping-app/blob/main/Dealnkart_report-short.pdf)
